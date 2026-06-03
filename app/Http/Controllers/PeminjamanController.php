@@ -9,20 +9,29 @@ use Illuminate\Http\Request;
 
 class PeminjamanController extends Controller
 {
-    public function index()
+    public function index(Request $request) // menampilkan daftar peminjaman, dengan fitur search berdasarkan nama peminjam, nama barang, atau status peminjaman
     {
-        $peminjaman = Peminjaman::with(['peminjam', 'barang'])->orderBy('created_at', 'desc')->get();
-        return view('peminjaman.index', compact('peminjaman'));
+        $search = $request->get('search');
+        $peminjaman = Peminjaman::with(['peminjam', 'barang'])
+            ->when(
+                $search,
+                fn($q) =>
+                $q->whereHas('peminjam', fn($q) => $q->where('nama_peminjam', 'like', "%$search%"))
+                    ->orWhereHas('barang', fn($q) => $q->where('nama_barang', 'like', "%$search%"))
+                    ->orWhere('status_peminjaman', 'like', "%$search%")
+            )->orderBy('created_at', 'desc')->get();
+
+        return view('peminjaman.index', compact('peminjaman', 'search'));
     }
 
-    public function create()
+    public function create() // menampilkan form tambah peminjaman, dengan dropdown untuk pilih peminjam dan barang (barang yang stoknya > 0)
     {
         $peminjam  = Peminjam::orderBy('nama_peminjam')->get();
         $barang    = Barang::where('stok', '>', 0)->orderBy('nama_barang')->get();
         return view('peminjaman.create', compact('peminjam', 'barang'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request) // proses simpan peminjaman baru, validasi input, cek stok cukup, kurangi stok barang, dan redirect ke daftar peminjaman
     {
         $request->validate([
             'peminjam_id'   => 'required|exists:peminjam,id',
@@ -53,19 +62,19 @@ class PeminjamanController extends Controller
         return redirect()->route('admin.peminjaman.index')->with('success', 'Peminjaman berhasil ditambahkan!');
     }
 
-    public function show(Peminjaman $peminjaman)
+    public function show(Peminjaman $peminjaman) // menampilkan detail 1 peminjaman, termasuk nama peminjam, nama barang, tanggal pinjam, tanggal kembali, jumlah pinjam, dan status peminjaman
     {
         return view('peminjaman.show', compact('peminjaman'));
     }
 
-    public function edit(Peminjaman $peminjaman)
+    public function edit(Peminjaman $peminjaman) // menampilkan form edit peminjaman
     {
         $peminjam = Peminjam::orderBy('nama_peminjam')->get();
         $barang   = Barang::orderBy('nama_barang')->get();
         return view('peminjaman.edit', compact('peminjaman', 'peminjam', 'barang'));
     }
 
-    public function update(Request $request, Peminjaman $peminjaman)
+    public function update(Request $request, Peminjaman $peminjaman) //update status + logika stok otomatis
     {
         $request->validate([
             'tanggal_kembali'  => 'nullable|date',
@@ -85,7 +94,7 @@ class PeminjamanController extends Controller
         return redirect()->route('admin.peminjaman.index')->with('success', 'Status peminjaman berhasil diubah!');
     }
 
-    public function destroy(Peminjaman $peminjaman)
+    public function destroy(Peminjaman $peminjaman) // proses hapus peminjaman
     {
         // Kembalikan stok jika belum dikembalikan
         if ($peminjaman->status_peminjaman !== 'Dikembalikan') {

@@ -48,7 +48,7 @@
             @enderror
         </div>
         <div class="mb-3">
-            <label>Tanggal Kembali <small class="text-muted">(opsional)</small></label>
+            <label>Tanggal Kembali <small class="text-muted">(isi)</small></label>
             <input type="date" name="tanggal_kembali" class="form-control" value="{{ old('tanggal_kembali') }}">
         </div>
         <a href="{{ route('admin.peminjaman.index') }}" class="btn btn-secondary">Batal</a>

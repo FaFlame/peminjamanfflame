@@ -9,22 +9,40 @@ use Illuminate\Http\Request;
 
 class UserDashboardController extends Controller
 {
-    public function index()
+    public function index(Request $request) // menampilkan dashboard user, dengan daftar peminjaman user tersebut, dan statistik jumlah peminjaman berdasarkan status (Dipinjam, Dikembalikan, Terlambat)
     {
+        $search = $request->get('search');
         $peminjaman = Peminjaman::with('barang')
             ->where('peminjam_id', Auth::id())
+            ->when(
+                $search,
+                fn($q) =>
+                $q->whereHas('barang', fn($q) => $q->where('nama_barang', 'like', "%$search%"))
+                    ->orWhere('status_peminjaman', 'like', "%$search%")
+            )
             ->orderBy('created_at', 'desc')
             ->get();
-        return view('user.peminjaman.index', compact('peminjaman'));
+
+        $totalDipinjam     = Peminjaman::where('peminjam_id', Auth::id())->where('status_peminjaman', 'Dipinjam')->count();
+        $totalDikembalikan = Peminjaman::where('peminjam_id', Auth::id())->where('status_peminjaman', 'Dikembalikan')->count();
+        $totalTerlambat    = Peminjaman::where('peminjam_id', Auth::id())->where('status_peminjaman', 'Terlambat')->count();
+
+        return view('user.dashboard', compact(
+            'peminjaman',
+            'totalDipinjam',
+            'totalDikembalikan',
+            'totalTerlambat',
+            'search'
+        ));
     }
 
-    public function create()
+    public function create() // menampilkan form tambah peminjaman untuk user, dengan dropdown untuk pilih barang (barang yang stoknya > 0)
     {
         $barang = Barang::where('stok', '>', 0)->orderBy('nama_barang')->get();
         return view('user.peminjaman.create', compact('barang'));
     }
 
-    public function store(Request $request)
+    public function store(Request $request) // proses simpan peminjaman baru untuk user, validasi input, cek stok cukup, kurangi stok barang, dan redirect ke daftar peminjaman user
     {
         $request->validate([
             'barang_id'       => 'required|exists:barang,id',
@@ -54,7 +72,7 @@ class UserDashboardController extends Controller
         return redirect()->route('user.peminjaman.index')->with('success', 'Peminjaman berhasil dibuat!');
     }
 
-    public function show(Peminjaman $peminjaman)
+    public function show(Peminjaman $peminjaman) // menampilkan detail 1 peminjaman untuk user, termasuk nama barang, tanggal pinjam, tanggal kembali, jumlah pinjam, dan status peminjaman
     {
         // Cek bahwa peminjaman milik user ini
         if ($peminjaman->peminjam_id !== Auth::id()) {

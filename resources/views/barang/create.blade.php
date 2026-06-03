@@ -36,7 +36,7 @@
             @enderror
         </div>
         <div class="mb-3">
-            <label>Foto Barang <small class="text-muted">(opsional)</small></label>
+            <label>Foto Barang <small class="text-muted">(isi)</small></label>
             <input type="file" name="foto" class="form-control" accept="image/*">
         </div>
         <a href="{{ route('admin.barang.index') }}" class="btn btn-secondary">Batal</a>

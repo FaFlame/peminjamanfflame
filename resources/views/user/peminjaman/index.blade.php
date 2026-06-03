@@ -5,6 +5,17 @@
         <a href="{{ route('user.peminjaman.create') }}" class="btn btn-primary">+ Buat Peminjaman Baru</a>
     </div>
 
+    <form method="GET" action="{{ route('user.peminjaman.index') }}" class="mb-3">
+        <div class="input-group" style="max-width:400px">
+            <input type="text" name="search" class="form-control" placeholder="Cari barang atau status..."
+                value="{{ $search ?? '' }}">
+            <button class="btn btn-outline-primary" type="submit">Cari</button>
+            @if (!empty($search))
+                <a href="{{ route('user.peminjaman.index') }}" class="btn btn-outline-secondary">Reset</a>
+            @endif
+        </div>
+    </form>
+
     <table class="table table-bordered table-hover">
         <thead class="table-primary">
             <tr>
@@ -51,7 +62,8 @@
                     <td colspan="8" class="text-center">
                         <div class="py-3">
                             <p class="mb-2">Belum ada peminjaman.</p>
-                            <a href="{{ route('user.barang.index') }}" class="btn btn-primary btn-sm">Lihat Katalog Barang</a>
+                            <a href="{{ route('user.barang.index') }}" class="btn btn-primary btn-sm">Lihat Katalog
+                                Barang</a>
                         </div>
                     </td>
                 </tr>

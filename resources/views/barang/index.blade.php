@@ -5,6 +5,17 @@
         <a href="{{ route('admin.barang.create') }}" class="btn btn-primary">+ Tambah Barang</a>
     </div>
 
+    <form method="GET" action="{{ route('admin.barang.index') }}" class="mb-3">
+        <div class="input-group" style="max-width:400px">
+            <input type="text" name="search" class="form-control" placeholder="Cari nama, kategori, kondisi..."
+                value="{{ $search ?? '' }}">
+            <button class="btn btn-outline-primary" type="submit">Cari</button>
+            @if (!empty($search))
+                <a href="{{ route('admin.barang.index') }}" class="btn btn-outline-secondary">Reset</a>
+            @endif
+        </div>
+    </form>
+
     <table class="table table-bordered table-hover">
         <thead class="table-primary">
             <tr>
@@ -33,8 +44,8 @@
                     <td>{{ $b->stok }}</td>
                     <td>{{ $b->kondisi_barang }}</td>
                     <td>
-                        <a href="{{ route('admin.barang.show', $b) }}" class="btn btn-info btn-sm">View</a>
                         <a href="{{ route('admin.barang.edit', $b) }}" class="btn btn-warning btn-sm">Edit</a>
+                        <a href="{{ route('admin.barang.show', $b) }}" class="btn btn-info btn-sm">Detail</a>
                         <form action="{{ route('admin.barang.destroy', $b) }}" method="POST" class="d-inline"
                             onsubmit="return confirm('Hapus barang ini?')">
                             @csrf @method('DELETE')

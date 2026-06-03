@@ -14,10 +14,12 @@
             <a class="navbar-brand fw-bold" href="#">Inventaris TEFA</a>
             <div class="navbar-nav me-auto">
                 @if (Auth::user()->role === 'admin')
+                    <a class="nav-link text-white" href="{{ route('admin.dashboard') }}">Dashboard</a>
                     <a class="nav-link text-white" href="{{ route('admin.barang.index') }}">Barang</a>
                     <a class="nav-link text-white" href="{{ route('admin.peminjaman.index') }}">Peminjaman</a>
                     <a class="nav-link text-white" href="{{ route('admin.peminjam') }}">Data Peminjam</a>
                 @else
+                    <a class="nav-link text-white" href="{{ route('user.dashboard') }}">Dashboard</a>
                     <a class="nav-link text-white" href="{{ route('user.barang.index') }}">Katalog Barang</a>
                     <a class="nav-link text-white" href="{{ route('user.peminjaman.index') }}">Peminjaman Saya</a>
                 @endif

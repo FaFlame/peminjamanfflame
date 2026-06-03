@@ -5,6 +5,17 @@
         <a href="{{ route('admin.peminjaman.create') }}" class="btn btn-primary">+ Tambah Peminjaman</a>
     </div>
 
+    <form method="GET" action="{{ route('admin.peminjaman.index') }}" class="mb-3">
+        <div class="input-group" style="max-width:400px">
+            <input type="text" name="search" class="form-control" placeholder="Cari peminjam, barang, status..."
+                value="{{ $search ?? '' }}">
+            <button class="btn btn-outline-primary" type="submit">Cari</button>
+            @if (!empty($search))
+                <a href="{{ route('admin.peminjaman.index') }}" class="btn btn-outline-secondary">Reset</a>
+            @endif
+        </div>
+    </form>
+
     <table class="table table-bordered table-hover">
         <thead class="table-primary">
             <tr>

@@ -5,14 +5,27 @@
         <a href="{{ route('user.peminjaman.index') }}" class="btn btn-primary">Peminjaman Saya</a>
     </div>
 
+    <form method="GET" action="{{ route('user.barang.index') }}" class="mb-3">
+        <div class="input-group" style="max-width:400px">
+            <input type="text" name="search" class="form-control" placeholder="Cari barang..."
+                value="{{ $search ?? '' }}">
+            <button class="btn btn-outline-primary" type="submit">Cari</button>
+            @if (!empty($search))
+                <a href="{{ route('user.barang.index') }}" class="btn btn-outline-secondary">Reset</a>
+            @endif
+        </div>
+    </form>
+
     <div class="row">
         @forelse($barang as $b)
             <div class="col-md-3 mb-4">
                 <div class="card h-100">
                     @if ($b->foto)
-                        <img src="{{ asset('storage/' . $b->foto) }}" class="card-img-top" alt="{{ $b->nama_barang }}" style="height: 200px; object-fit: cover;">
+                        <img src="{{ asset('storage/' . $b->foto) }}" class="card-img-top" alt="{{ $b->nama_barang }}"
+                            style="height: 200px; object-fit: cover;">
                     @else
-                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <div class="card-img-top bg-light d-flex align-items-center justify-content-center"
+                            style="height: 200px;">
                             <span class="text-muted">Tidak ada foto</span>
                         </div>
                     @endif

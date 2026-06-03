@@ -50,7 +50,7 @@
                         </div>
 
                         <div class="mb-3">
-                            <label class="form-label">Tanggal Kembali <small class="text-muted">(opsional)</small></label>
+                            <label class="form-label">Tanggal Kembali <small class="text-muted">(isi)</small></label>
                             <input type="date" name="tanggal_kembali" class="form-control @error('tanggal_kembali') is-invalid @enderror"
                                 value="{{ old('tanggal_kembali') }}">
                             @error('tanggal_kembali')
@@ -72,7 +72,6 @@
                     <h5 class="card-title">Informasi Penting</h5>
                     <ul class="small mb-0">
                         <li>Periksa stok barang sebelum meminjam</li>
-                        <li>Tanggal kembali bersifat opsional</li>
                         <li>Stok barang akan berkurang saat peminjaman dibuat</li>
                         <li>Stok akan bertambah kembali saat status diubah menjadi "Dikembalikan"</li>
                         <li><a href="{{ route('user.barang.index') }}">Lihat katalog barang lengkap</a></li>
