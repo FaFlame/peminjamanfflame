@@ -40,7 +40,7 @@ return [
     'guards' => [
         'web' => [
             'driver' => 'session',
-            'provider' => 'users',
+            'provider' => 'peminjam',
         ],
     ],
 
@@ -62,10 +62,10 @@ return [
     */
 
     'providers' => [
-        'users' => [
-            'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', User::class),
-        ],
+    'peminjam' => [
+        'driver' => 'eloquent',
+        'model' => App\Models\Peminjam::class,
+    ],
 
         // 'users' => [
         //     'driver' => 'database',
